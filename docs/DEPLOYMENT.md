@@ -8,7 +8,11 @@ export CONTEXT_DEV_API_KEY="ctxt_..."
 scrapling-context scrape https://example.com --mode api_key
 ```
 
-The process does not open a browser and does not read an OS keyring. Do not print the key in CI logs.
+The process does not open a browser. `scrapling-context doctor` checks the install and whether a key is configured, without printing it.
+
+![scrapling-context doctor](assets/cli/scrapling-context-doctor.png)
+
+Do not print the key in CI logs. `auth set-key` is the only command that reads the OS keyring, and only when the `[auth]` extra is installed.
 
 ## What GitHub Actions runs
 

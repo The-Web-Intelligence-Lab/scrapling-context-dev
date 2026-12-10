@@ -1,5 +1,11 @@
 # Architecture, HTTP semantics, and benchmark
 
+`scrapling-context capabilities` lists the formats this flow sends. `doctor` checks the local install before any request.
+
+![scrapling-context capabilities](assets/cli/scrapling-context-capabilities.png)
+
+![scrapling-context doctor](assets/cli/scrapling-context-doctor.png)
+
 ## Request flow
 
 ```mermaid

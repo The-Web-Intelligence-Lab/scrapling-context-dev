@@ -50,6 +50,12 @@ pip install "scrapling-context-dev @ git+https://github.com/The-Web-Intelligence
 scrapling-context scrape https://quotes.toscrape.com/js/ --markdown --mode anonymous
 ```
 
+![Aide de scrapling-context](docs/assets/cli/scrapling-context-help.png)
+
+![scrapling-context doctor](docs/assets/cli/scrapling-context-doctor.png)
+
+![scrapling-context capabilities](docs/assets/cli/scrapling-context-capabilities.png)
+
 > **Keyless.** L’accès anonyme dépend de l’IP, du VPN et du quota journalier Context.dev (`KEYLESS_UNAVAILABLE`, `KEYLESS_LIMIT_REACHED`).
 >
 > **Page vide et quota.** Une page rendue sans nœud `.quote` reste un `Response`. L’erreur de quota n’arrive pas dans `parse`.
@@ -90,7 +96,11 @@ export CONTEXT_DEV_API_KEY="ctxt_..."
 scrapling-context scrape https://quotes.toscrape.com/js/ --mode api_key
 ```
 
-Ce package n’a pas de login OAuth navigateur. L’usage authentifié passe par une clé API. Sur le banc du 2026-12-10, un appel HTML ou Markdown authentifié a coûté **1 crédit**. La valeur est dans `meta["context_dev"]["credits_consumed"]`.
+Ce package n’a pas de login OAuth navigateur. L’usage authentifié passe par une clé API. `scrapling-context auth status` indique si une clé est présente, sans l’afficher.
+
+![scrapling-context auth status](docs/assets/cli/scrapling-context-auth-status.png)
+
+Sur le banc du 2026-12-10, un appel HTML ou Markdown authentifié a coûté **1 crédit**. La valeur est dans `meta["context_dev"]["credits_consumed"]`.
 
 | Mode | Identifiant | Lit `CONTEXT_DEV_API_KEY` ? | Après `401` / `402` |
 |---|---|---|---|

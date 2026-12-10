@@ -1,5 +1,9 @@
 # Session arguments and response metadata
 
+`scrapling-context capabilities` is the short list of formats behind these arguments.
+
+![scrapling-context capabilities](assets/cli/scrapling-context-capabilities.png)
+
 ## `AsyncContextSession`
 
 | Argument | Default | Effect |

@@ -4,7 +4,9 @@
 
 The spider `on_error` receives `ContextDevAPIError`. `parse` is not called. The CLI exits 1 and says this is not an empty page.
 
-Fix: leave the VPN used for the keyless test, or set `CONTEXT_DEV_API_KEY` and `auth_mode="api_key"`.
+Fix: leave the VPN used for the keyless test, or set `CONTEXT_DEV_API_KEY` and `auth_mode="api_key"`. `scrapling-context auth status` shows whether a key is visible to the process. It does not print the key.
+
+![scrapling-context auth status](assets/cli/scrapling-context-auth-status.png)
 
 ## Zero quotes on a page that should have them
 

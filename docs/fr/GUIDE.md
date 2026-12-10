@@ -8,6 +8,14 @@ pip install "scrapling-context-dev @ git+https://github.com/The-Web-Intelligence
 
 Le package n’est pas sur PyPI. Il tire `scrapling[fetchers,rag]` : le moteur HTTP Scrapling, Patchright, et `markdownify`.
 
+![Aide de scrapling-context](../assets/cli/scrapling-context-help.png)
+
+![scrapling-context doctor](../assets/cli/scrapling-context-doctor.png)
+
+![scrapling-context capabilities](../assets/cli/scrapling-context-capabilities.png)
+
+![scrapling-context auth status](../assets/cli/scrapling-context-auth-status.png)
+
 ## Choisir la session
 
 Dans `configure_sessions` :

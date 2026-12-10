@@ -27,6 +27,14 @@ scrapling-context scrape https://quotes.toscrape.com/js/ --markdown --mode auto 
 scrapling-context auth set-key
 ```
 
+![scrapling-context --help](assets/cli/scrapling-context-help.png)
+
+![scrapling-context doctor](assets/cli/scrapling-context-doctor.png)
+
+![scrapling-context capabilities](assets/cli/scrapling-context-capabilities.png)
+
+![scrapling-context auth status](assets/cli/scrapling-context-auth-status.png)
+
 Success prints `url`, `auth_mode`, `request_id`, `html_chars`, `markdown_chars`, `credits_consumed`, and `quote_count`. `--json` prints one object. A quota error is `{"ok": false, "empty_page": false, "error_code": "KEYLESS_LIMIT_REACHED"}` and exit `1`.
 
 ## Exit codes

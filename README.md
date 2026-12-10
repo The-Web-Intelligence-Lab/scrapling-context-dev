@@ -53,6 +53,12 @@ scrapling-context test --mode anonymous --json
 scrapling-context scrape https://quotes.toscrape.com/js/ --markdown --mode anonymous --json
 ```
 
+![scrapling-context --help](docs/assets/cli/scrapling-context-help.png)
+
+![scrapling-context doctor](docs/assets/cli/scrapling-context-doctor.png)
+
+![scrapling-context capabilities](docs/assets/cli/scrapling-context-capabilities.png)
+
 > **Keyless note.** Anonymous access follows Context.dev's IP, VPN, and daily quota rules (`KEYLESS_UNAVAILABLE`, `KEYLESS_LIMIT_REACHED`). Switch with `export CONTEXT_DEV_API_KEY=...` and `--mode api_key` or `auto`.
 >
 > **Empty page versus quota.** A rendered page with zero `.quote` nodes is still a `Response`. A quota error never reaches `parse`. See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
@@ -132,7 +138,11 @@ scrapling-context scrape https://quotes.toscrape.com/js/ --mode api_key
 
 Or pass `AsyncContextSession(auth_mode="api_key", api_key=os.environ["CONTEXT_DEV_API_KEY"])`.
 
-This package does not ship an OAuth browser login. That command stays `scrapy-context auth login`. Here, `scrapling-context auth set-key` stores an API key in the OS keyring (`pip install 'scrapling-context-dev[auth]'`). `auto` and `api_key` read it when `CONTEXT_DEV_API_KEY` is unset. The CLI never prints the key. Authenticated HTML or Markdown calls billed **1 credit** each on the 2026-12-10 benchmark. `meta["context_dev"]["credits_consumed"]` records the value Context.dev returned.
+This package does not ship an OAuth browser login. That command stays `scrapy-context auth login`. Here, `scrapling-context auth set-key` stores an API key in the OS keyring (`pip install 'scrapling-context-dev[auth]'`). `auto` and `api_key` read it when `CONTEXT_DEV_API_KEY` is unset. The CLI never prints the key.
+
+![scrapling-context auth status](docs/assets/cli/scrapling-context-auth-status.png)
+
+Authenticated HTML or Markdown calls billed **1 credit** each on the 2026-12-10 benchmark. `meta["context_dev"]["credits_consumed"]` records the value Context.dev returned.
 
 | Mode | Credential | Reads `CONTEXT_DEV_API_KEY`? | After `401` / `402` |
 |---|---|---|---|
