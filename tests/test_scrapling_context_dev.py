@@ -3,6 +3,7 @@ from __future__ import annotations
 import httpx
 import pytest
 import respx
+from scrapling.spiders import Request, SessionManager
 
 from scrapling_context_dev import ContextDevAPIError, ContextDevTargetError
 from scrapling_context_dev.client import AsyncContextScraper
@@ -59,6 +60,7 @@ async def test_zero_matches_reach_fetch_and_quota_raises() -> None:
     assert response.css(".quote .text::text").getall() == []
     assert response.meta["context_dev"]["status_is_synthetic"] is True
     assert exc_info.value.error_code == "KEYLESS_LIMIT_REACHED"
+    assert "KEYLESS_LIMIT_REACHED" in str(exc_info.value)
     assert exc_info.value.request_id == "req-quota"
 
 
@@ -107,3 +109,17 @@ async def test_rendered_quotes_are_selectable() -> None:
         async with session:
             response = await session.fetch("https://quotes.example/js")
     assert response.css(".quote .text::text").getall() == ["One", "Two"]
+
+
+@pytest.mark.asyncio
+async def test_session_manager_fetch_uses_context_session() -> None:
+    manager = SessionManager()
+    manager.add("context", AsyncContextSession(auth_mode="anonymous"), default=True)
+    with respx.mock:
+        respx.post(SCRAPE_URL).mock(
+            return_value=httpx.Response(200, json=_ok("https://quotes.example/js", QUOTES_PAGE))
+        )
+        async with manager:
+            page = await manager.fetch(Request("https://quotes.example/js", sid="context"))
+    assert page.css(".quote .text::text").getall() == ["One", "Two"]
+    assert page.meta["context_dev"]["status_is_synthetic"] is True

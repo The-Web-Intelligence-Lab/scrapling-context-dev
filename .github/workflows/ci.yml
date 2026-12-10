@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - name: Lint and test
+        run: |
+          uv run --isolated --python ${{ matrix.python-version }} \
+            --with . --with pytest --with pytest-asyncio --with respx --with ruff \
+            ruff check src tests examples
+          uv run --isolated --python ${{ matrix.python-version }} \
+            --with . --with pytest --with pytest-asyncio --with respx \
+            pytest -q

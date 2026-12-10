@@ -69,6 +69,8 @@ def error_from_payload(status_code: int, body: Mapping[str, Any] | None) -> Cont
         if isinstance(raw_message, str)
         else f"Context.dev API error (HTTP {status_code}, error_code={error_code})"
     )
+    if isinstance(error_code, str) and error_code not in message:
+        message = f"{error_code}: {message}"
     return ContextDevAPIError(
         message,
         status_code=status_code,

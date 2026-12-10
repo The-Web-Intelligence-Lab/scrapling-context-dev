@@ -97,6 +97,7 @@ class ScrapeResult:
         self.request_id = request_id
         self.markdown = markdown
         self.auth_mode = auth_mode
+        self.credits_consumed: int | None = None
         self.status_is_synthetic = True
 
 
@@ -110,7 +111,7 @@ class AsyncContextScraper:
         timeout: float = DEFAULT_TIMEOUT,
         max_retries: int = 2,
         block_private_urls: bool = True,
-        user_agent: str = "scrapling-context-dev/0.1.0",
+        user_agent: str = "scrapling-context-dev/0.1.1",
         http_client: httpx.AsyncClient | None = None,
     ) -> None:
         if auth_mode not in ("anonymous", "api_key", "auto"):
@@ -177,13 +178,15 @@ class AsyncContextScraper:
             )
         markdown = _markdown(data.get("markdown")) if include_markdown else None
         request_id = data.get("request_id")
-        return ScrapeResult(
+        result = ScrapeResult(
             html=raw_html,
             final_url=str(data.get("url") or url),
             request_id=request_id if isinstance(request_id, str) and request_id else None,
             markdown=markdown,
             auth_mode=self.effective_auth_mode,
         )
+        result.credits_consumed = _credits_consumed(data.get("key_metadata"))
+        return result
 
     async def aclose(self) -> None:
         if self._owns_client:
@@ -231,6 +234,12 @@ def _json_object(response: httpx.Response) -> Mapping[str, Any] | None:
     except Exception:
         return None
     return body if isinstance(body, Mapping) else None
+
+
+def _credits_consumed(value: Any) -> int | None:
+    if isinstance(value, Mapping) and isinstance(value.get("credits_consumed"), int):
+        return value["credits_consumed"]
+    return None
 
 
 def _markdown(value: Any) -> str | None:

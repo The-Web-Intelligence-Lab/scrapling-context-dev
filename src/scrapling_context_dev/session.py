@@ -53,7 +53,7 @@ class AsyncContextSession:
             base_url=base_url,
             timeout=timeout,
             block_private_urls=block_private_urls,
-            user_agent="scrapling-context-dev/0.1.0",
+            user_agent="scrapling-context-dev/0.1.1",
         )
 
     @property
@@ -119,6 +119,7 @@ def response_from_scrape(result: ScrapeResult) -> Response:
                 "request_id": result.request_id,
                 "auth_mode": result.auth_mode,
                 "markdown": result.markdown,
+                "credits_consumed": result.credits_consumed,
                 "status_is_synthetic": True,
                 "target_status_code": None,
             }

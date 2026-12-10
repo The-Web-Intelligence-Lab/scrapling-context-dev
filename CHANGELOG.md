@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.1] - 2026-12-10
+### Added
+- `examples/compare_spider.py` runs the same URL through Scrapling's native fetcher and `AsyncContextSession`.
+- Response metadata includes `credits_consumed` from `key_metadata`.
+- Benchmark of four live sites in `docs/BENCHMARK.md`.
+
+### Fixed
+- Depend on `scrapling[fetchers,rag]` so `SessionManager` and `response.markdown()` import.
+- API error strings include `error_code`, so a host that stores `str(exc)` still shows `KEYLESS_LIMIT_REACHED`.
+
 ## [0.1.0] - 2026-12-10
 ### Added
 - `AsyncContextSession` for Scrapling `SessionManager` (`fetch`, `_is_alive`, async context manager).

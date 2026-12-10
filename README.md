@@ -35,6 +35,10 @@ A rendered page with zero selector matches is a successful `Response`. `429 KEYL
 
 Target headers, cookies, and proxies passed to `fetch` are rejected. They are not forwarded to Context.dev. `Response.status` is a synthetic `200` after a successful render. The target HTTP status is not available (`meta["context_dev"]["target_status_code"] is None`).
 
+`Spider.start()` is synchronous. Do not call it from inside a running event loop.
+
+Live measurements for the JavaScript quotes page, the static quotes page, Books to Scrape, and Hacker News are in [docs/BENCHMARK.md](docs/BENCHMARK.md). On `/js/`, native HTTP found 0 quotes and Context.dev found 10.
+
 ## CLI
 
 ```bash
