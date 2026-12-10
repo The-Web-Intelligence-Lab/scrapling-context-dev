@@ -1,29 +1,38 @@
 # CLI — `scrapling-context`
 
-The CLI renders one URL and prints counts. It does not write a folder of artifacts. It does not log in with OAuth.
+Local commands for the Scrapling session. They do not open a browser and they do not write an artifact folder. OAuth PKCE login remains `scrapy-context auth login`.
 
 ## Commands
 
 | Command | What it does | Credits |
 |---|---|---|
-| `scrapling-context --version` | Print `0.1.1` | 0 |
-| `scrapling-context scrape URL [--markdown] [--mode anonymous\|api_key\|auto]` | Render the URL. `--markdown` also requests Context.dev Markdown. | 0 keyless. 1 when the call is authenticated and succeeds. |
+| `scrapling-context --version` / `version` | Print the package version | 0 |
+| `scrapling-context doctor [--json]` | Python, Scrapling, httpx, whether an env key or a stored key exists. Never prints the key. | 0 |
+| `scrapling-context capabilities [--json]` | HTML and Markdown flags this package sends | 0 |
+| `scrapling-context test [--url URL] [--markdown] [--mode MODE] [--json]` | One render. Default URL `https://example.com`. | 0 keyless. 1 if authenticated and the render succeeds. |
+| `scrapling-context scrape URL [--markdown] [--mode MODE] [--json]` | Same render, URL is required. Prints `quote_count` from `.quote .text`. | Same |
+| `scrapling-context auth status [--json]` | Env key set? Stored key set? | 0 |
+| `scrapling-context auth set-key` | Hidden prompt. Saves into the OS keyring. Needs `pip install 'scrapling-context-dev[auth]'`. | 0 |
+| `scrapling-context auth remove-key` | Deletes that stored key | 0 |
+
+`auto` and `api_key` read, in order: the `api_key` argument, `CONTEXT_DEV_API_KEY`, then the key stored by `auth set-key`. `anonymous` reads none of them.
 
 ## Examples
 
 ```bash
-scrapling-context scrape https://example.com --mode anonymous
-scrapling-context scrape https://quotes.toscrape.com/js/ --markdown --mode auto
+scrapling-context doctor --json
+scrapling-context capabilities
+scrapling-context test --mode anonymous --json
+scrapling-context scrape https://quotes.toscrape.com/js/ --markdown --mode auto --json
+scrapling-context auth set-key
 ```
 
-Success prints `url`, `auth_mode`, `request_id`, `html_chars`, and `markdown_chars` when Markdown was requested.
+Success prints `url`, `auth_mode`, `request_id`, `html_chars`, `markdown_chars`, `credits_consumed`, and `quote_count`. `--json` prints one object. A quota error is `{"ok": false, "empty_page": false, "error_code": "KEYLESS_LIMIT_REACHED"}` and exit `1`.
 
 ## Exit codes
 
 | Code | Meaning |
 |---|---|
-| `0` | HTML was rendered. A page with zero selector matches is still success. The CLI does not count selectors. |
-| `1` | `ContextDevAPIError` or another `ContextDevError`. `KEYLESS_LIMIT_REACHED` prints `This is a quota failure, not an empty page.` on stderr. |
-| `2` | Bad arguments (`--help` usage). |
-
-`--mode anonymous` never attaches `CONTEXT_DEV_API_KEY`. `--mode api_key` fails immediately when that variable and no other key are missing.
+| `0` | HTML was rendered. `quote_count` may be 0. That is still success. |
+| `1` | API error, client error, or keyring missing for `auth set-key`. |
+| `2` | Bad arguments or an empty key at the prompt. |

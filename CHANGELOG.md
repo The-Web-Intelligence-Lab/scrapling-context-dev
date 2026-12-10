@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.2] - 2026-12-10
+### Added
+- `scrapling-context` commands `version`, `doctor`, `capabilities`, `test`, `scrape`, and `auth status|set-key|remove-key`.
+- Optional `[auth]` extra stores the API key in the OS keyring. `auto` and `api_key` read it after the environment variable. The CLI never prints the key.
+- OAuth browser login stays on `scrapy-context`.
+
 ## [0.1.1] - 2026-12-10
 ### Added
 - `examples/compare_spider.py` runs the same URL through Scrapling's native fetcher and `AsyncContextSession`.

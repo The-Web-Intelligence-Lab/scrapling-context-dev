@@ -53,7 +53,7 @@ class AsyncContextSession:
             base_url=base_url,
             timeout=timeout,
             block_private_urls=block_private_urls,
-            user_agent="scrapling-context-dev/0.1.1",
+            user_agent="scrapling-context-dev/0.1.2",
         )
 
     @property

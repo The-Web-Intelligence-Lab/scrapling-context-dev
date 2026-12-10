@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scrapling-context-dev"
-version = "0.1.1"
+version = "0.1.2"
 description = "Independent Scrapling session for Context.dev (keyless and API key)"
 readme = "README.md"
 license = "Apache-2.0"
@@ -21,6 +21,9 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Typing :: Typed",
 ]
+
+[project.optional-dependencies]
+auth = ["keyring>=25"]
 
 [project.scripts]
 scrapling-context = "scrapling_context_dev.cli:main"

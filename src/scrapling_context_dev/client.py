@@ -111,7 +111,8 @@ class AsyncContextScraper:
         timeout: float = DEFAULT_TIMEOUT,
         max_retries: int = 2,
         block_private_urls: bool = True,
-        user_agent: str = "scrapling-context-dev/0.1.1",
+        user_agent: str = "scrapling-context-dev/0.1.2",
+        keyring_service: str = "scrapling-context-dev",
         http_client: httpx.AsyncClient | None = None,
     ) -> None:
         if auth_mode not in ("anonymous", "api_key", "auto"):
@@ -121,12 +122,15 @@ class AsyncContextScraper:
         self.max_retries = max_retries
         self.block_private_urls = block_private_urls
         self.user_agent = user_agent
+        self.keyring_service = keyring_service
         self._owns_client = http_client is None
         self._client = http_client or httpx.AsyncClient(
             timeout=httpx.Timeout(timeout, connect=15.0),
             follow_redirects=False,
         )
-        self._api_key, self.effective_auth_mode = _resolve_auth(auth_mode, api_key)
+        self._api_key, self.effective_auth_mode = _resolve_auth(
+            auth_mode, api_key, keyring_service=keyring_service
+        )
 
     async def scrape(self, url: str, *, include_markdown: bool = False) -> ScrapeResult:
         validate_target_url(url, block_private_urls=self.block_private_urls)
@@ -193,17 +197,45 @@ class AsyncContextScraper:
             await self._client.aclose()
 
 
-def _resolve_auth(auth_mode: AuthMode, api_key: str | None) -> tuple[str | None, str]:
+def read_stored_api_key(service: str) -> tuple[str | None, str | None]:
+    """Return ``(key, error_name)``. The key is never logged by callers.
+
+    ``error_name`` is set when keyring exists but the OS store refuses access.
+    A missing keyring package is ``(None, None)``.
+    """
+    try:
+        import keyring
+    except ImportError:
+        return None, None
+    try:
+        value = keyring.get_password(service, "api_key")
+    except Exception as exc:
+        return None, type(exc).__name__
+    if isinstance(value, str) and value.strip():
+        return value.strip(), None
+    return None, None
+
+
+def _resolve_auth(
+    auth_mode: AuthMode,
+    api_key: str | None,
+    *,
+    keyring_service: str,
+) -> tuple[str | None, str]:
     if auth_mode == "anonymous":
         if api_key:
             raise ContextDevConfigurationError("api_key cannot be set when auth_mode='anonymous'.")
         return None, "anonymous"
     candidate = api_key if api_key is not None else os.environ.get("CONTEXT_DEV_API_KEY")
     cleaned = candidate.strip() if isinstance(candidate, str) else ""
+    if not cleaned:
+        stored, _error = read_stored_api_key(keyring_service)
+        cleaned = stored or ""
     if auth_mode == "api_key":
         if not cleaned:
             raise ContextDevConfigurationError(
-                "auth_mode='api_key' requires api_key or CONTEXT_DEV_API_KEY."
+                "auth_mode='api_key' requires api_key, CONTEXT_DEV_API_KEY, "
+                "or a key stored with the auth set-key command."
             )
         return cleaned, "api_key"
     if cleaned:
