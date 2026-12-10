@@ -159,6 +159,18 @@ Headers `Cookie`, `Authorization`, proxies, and any method other than `GET` rais
 
 ---
 
+## CLI captures
+
+Local run of `scrapling-context` 0.1.2. No API key was set in that shell, and none is shown.
+
+![scrapling-context --help](docs/assets/cli/scrapling-context-help.png)
+
+![scrapling-context doctor](docs/assets/cli/scrapling-context-doctor.png)
+
+![scrapling-context capabilities](docs/assets/cli/scrapling-context-capabilities.png)
+
+![scrapling-context auth status](docs/assets/cli/scrapling-context-auth-status.png)
+
 ## Documentation
 
 - [CLI](docs/CLI.md) — `scrapling-context scrape`, exit codes, flags.
