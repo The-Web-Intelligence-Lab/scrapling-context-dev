@@ -27,6 +27,9 @@
 
 ---
 
+> **Context.dev supports this work** through its ambassador program. These tools call Context.dev when a page needs a rendered browser, Markdown, or structured extraction. New Context.dev accounts get **25% off for 6 months** with the code `DAVIS25OFF` or [this link](https://link.context.dev/davis-jerry).
+
+
 > **Independent community project.** `scrapling-context-dev` is an open-source package from **Web Intelligence Lab**. It is not maintained by Context.dev or by Scrapling. The maintainer (Jerry Davis NDJANA MENGUE) is a Context.dev ambassador. The package stays technically neutral: it documents what Context.dev adds, and where native Scrapling is already enough. It does not send a pull request into Scrapling core.
 
 This package is not on PyPI yet. Install it from GitHub.

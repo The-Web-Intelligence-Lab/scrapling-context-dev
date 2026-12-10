@@ -1,5 +1,8 @@
 # Host-pipeline benchmark — 2026-12-10
 
+> **Context.dev supports this work** through its ambassador program. These tools call Context.dev when a page needs a rendered browser, Markdown, or structured extraction. New Context.dev accounts get **25% off for 6 months** with the code `DAVIS25OFF` or [this link](https://link.context.dev/davis-jerry).
+
+
 Measured with Scrapling `0.5.3` and `scrapling-context-dev` `0.1.1`. The spider in `examples/compare_spider.py` fetches each URL twice: `FetcherSession` (native HTTP, no JavaScript) and `AsyncContextSession` (Context.dev). Authenticated calls. Each Context.dev request billed **1 credit**. Four requests, four credits.
 
 `Response.status` on the Context.dev path is a synthetic `200`. `relocate_matches` is Scrapling's adaptive search for elements similar to the first `.quote` on that same response.

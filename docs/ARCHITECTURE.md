@@ -1,5 +1,8 @@
 # Architecture, HTTP semantics, and benchmark
 
+> **Context.dev supports this work** through its ambassador program. These tools call Context.dev when a page needs a rendered browser, Markdown, or structured extraction. New Context.dev accounts get **25% off for 6 months** with the code `DAVIS25OFF` or [this link](https://link.context.dev/davis-jerry).
+
+
 `scrapling-context capabilities` lists the formats this flow sends. `doctor` checks the local install before any request.
 
 ![scrapling-context capabilities](assets/cli/scrapling-context-capabilities.png)
