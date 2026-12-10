@@ -6,6 +6,9 @@
 - Response metadata includes `credits_consumed` from `key_metadata`.
 - Benchmark of four live sites in `docs/BENCHMARK.md`.
 
+### Changed
+- README, French README, and `docs/` rewritten to the same depth as `scrapy-context-dev`: quickstart, session options, auth table, benchmark, troubleshooting, privacy.
+
 ### Fixed
 - Depend on `scrapling[fetchers,rag]` so `SessionManager` and `response.markdown()` import.
 - API error strings include `error_code`, so a host that stores `str(exc)` still shows `KEYLESS_LIMIT_REACHED`.
