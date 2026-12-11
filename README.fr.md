@@ -1,3 +1,5 @@
+# scrapling-context-dev
+
 <p align="center">
   <img src="docs/assets/banner.svg" alt="scrapling-context-dev — rendu keyless pour les spiders Scrapling" width="100%" />
 </p>
@@ -13,8 +15,12 @@
 </p>
 
 <p align="center">
-  <strong>Rendez les pages JavaScript dans des réponses Scrapling. Gardez le fetcher natif pour le HTML statique, et n’activez Context.dev que sur la session des pages construites dans le navigateur.</strong>
+  <strong>Rendez les pages JavaScript dans Scrapling tout en conservant le fetcher natif et les sélecteurs Scrapling.</strong>
 </p>
+
+Les utilisateurs de Scrapling ont besoin d'un DOM rendu lorsque le contenu utile est créé en JavaScript, mais Playwright local n'est pas toujours pratique à déployer. `scrapling-context-dev` route les sessions choisies vers [Context.dev](https://www.context.dev/), une API hébergée d'extraction Web, tandis que Scrapling conserve la réponse, les sélecteurs, le Markdown et le pipeline de spiders.
+
+Il s'agit d'un package indépendant de Web Intelligence Lab, et non d'un projet officiel de Scrapling ou Context.dev. La version du dépôt est `0.1.2` et le package n'est pas encore publié sur PyPI.
 
 <p align="center">
   <a href="README.md">English README</a> ·
@@ -25,9 +31,6 @@
 </p>
 
 ---
-
-> **Context.dev soutient ces travaux** à travers son programme d'ambassadeur. Ces outils appellent Context.dev quand une page a besoin d'un navigateur rendu, de Markdown ou d'une extraction structurée. Les nouveaux comptes Context.dev ont **25 % de réduction pendant 6 mois** avec le code `DAVIS25OFF` ou [ce lien](https://link.context.dev/davis-jerry).
-
 
 > **Projet communautaire indépendant.** `scrapling-context-dev` est un package open source de **Web Intelligence Lab**. Il n’est pas maintenu par Context.dev ni par Scrapling. Le mainteneur (Jerry Davis NDJANA MENGUE) est ambassadeur Context.dev. Le package reste neutre : il documente ce que Context.dev apporte, et les pages où le HTTP natif suffit. Aucune pull request n’est envoyée dans le cœur de Scrapling.
 
@@ -43,6 +46,10 @@ Le package n’est pas encore sur PyPI. Installez-le depuis GitHub.
 - **Les mêmes sélecteurs.** `.css()`, `.xpath()`, `relocate()` et `response.markdown()` s’appliquent au DOM rendu.
 - **HTTP honnête.** Cookies, `Authorization` et proxys sont refusés, pas transmis. `Response.status` vaut `200` synthétique. Le statut cible est `None`. Un échec de rendu lève `ContextDevTargetError`.
 - **Le quota n’est pas zéro citation.** `429 KEYLESS_LIMIT_REACHED` lève `ContextDevAPIError`. Le code est dans le texte de l’exception. La CLI sort en `1`.
+
+## Preuve et limites
+
+Sur `https://quotes.toscrape.com/js/`, la comparaison enregistrée le 2026-12-10 trouve **0** correspondance `.quote` avec le fetcher HTTP natif et **10** avec `AsyncContextSession`, à sélecteur égal. Cela montre la différence de rendu, pas une supériorité universelle : Scrapling natif reste adapté aux pages statiques et le parsing adaptatif vient de Scrapling, pas de cet adaptateur.
 
 ---
 

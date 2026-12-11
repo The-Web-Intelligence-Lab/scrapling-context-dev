@@ -1,3 +1,5 @@
+# scrapling-context-dev
+
 <p align="center">
   <img src="docs/assets/banner.svg" alt="scrapling-context-dev — Keyless rendering for Scrapling spiders" width="100%" />
 </p>
@@ -13,8 +15,12 @@
 </p>
 
 <p align="center">
-  <strong>Render JavaScript pages into Scrapling responses — keep the native fetcher for static HTML, and opt in per session when the DOM is built in the browser.</strong>
+  <strong>Render JavaScript pages into Scrapling responses while keeping Scrapling's native fetcher and selectors.</strong>
 </p>
+
+Scrapling users need browser-rendered DOMs when a site's useful content is created by JavaScript, but running Playwright locally is not always practical. `scrapling-context-dev` routes selected sessions to [Context.dev](https://www.context.dev/), a hosted web extraction API, while Scrapling continues to provide the response object, selectors, Markdown conversion, and spider pipeline.
+
+This is an independent Web Intelligence Lab package, not an official Scrapling or Context.dev project. The current repository release is `0.1.2`; it is not published on PyPI yet.
 
 <p align="center">
   <a href="#-60-second-quickstart-zero-account">Quickstart</a> ·
@@ -26,9 +32,6 @@
 </p>
 
 ---
-
-> **Context.dev supports this work** through its ambassador program. These tools call Context.dev when a page needs a rendered browser, Markdown, or structured extraction. New Context.dev accounts get **25% off for 6 months** with the code `DAVIS25OFF` or [this link](https://link.context.dev/davis-jerry).
-
 
 > **Independent community project.** `scrapling-context-dev` is an open-source package from **Web Intelligence Lab**. It is not maintained by Context.dev or by Scrapling. The maintainer (Jerry Davis NDJANA MENGUE) is a Context.dev ambassador. The package stays technically neutral: it documents what Context.dev adds, and where native Scrapling is already enough. It does not send a pull request into Scrapling core.
 
@@ -44,6 +47,10 @@ This package is not on PyPI yet. Install it from GitHub.
 - **Same selectors.** `.css()`, `.xpath()`, `relocate()`, and `response.markdown()` run on the rendered DOM.
 - **Honest HTTP.** Cookies, `Authorization`, and proxy options are refused, not forwarded. `Response.status` is a synthetic `200` after a successful render. The target status is `None`. `html.success == false` raises `ContextDevTargetError` instead of an empty page.
 - **Quota is not zero quotes.** `429 KEYLESS_LIMIT_REACHED` raises `ContextDevAPIError`. The code is in the exception string. The CLI exits `1`.
+
+## Evidence and boundaries
+
+On `https://quotes.toscrape.com/js/`, the repository's recorded 2026-12-10 comparison found **0** `.quote` matches through the native HTTP fetcher and **10** through `AsyncContextSession` using the same selector. This demonstrates the rendering boundary, not universal superiority: native Scrapling remains the better path for static pages, and adaptive parsing is provided by Scrapling rather than by this adapter.
 
 ---
 
@@ -185,6 +192,10 @@ Local run of `scrapling-context` 0.1.2. No API key was set in that shell, and no
 ![scrapling-context auth status](docs/assets/cli/scrapling-context-auth-status.png)
 
 ## Documentation
+
+## Ambassador disclosure
+
+The maintainer is a Context.dev ambassador and may receive compensation or account benefits from qualifying referrals. New Context.dev accounts may receive 25% off for six months with code `DAVIS25OFF` or [this referral link](https://link.context.dev/davis-jerry). This does not imply official Context.dev or Scrapling maintenance.
 
 - [CLI](docs/CLI.md) — `scrapling-context scrape`, exit codes, flags.
 - [Session, metadata, and limits](docs/SETTINGS.md) — constructor arguments and the `context_dev` meta dict.
