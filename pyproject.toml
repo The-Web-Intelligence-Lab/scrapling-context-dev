@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "scrapling-context-dev"
 version = "0.1.2"
-description = "Independent Scrapling session for Context.dev (keyless and API key)"
+description = "Render JavaScript pages into Scrapling responses with keyless or API-key authentication"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Jerry Davis NDJANA MENGUE", email = "davis@neftransit.net" }]
-keywords = ["scrapling", "context-dev", "web-scraping"]
+keywords = ["scrapling", "context-dev", "web-scraping", "javascript-rendering", "structured-extraction", "web-intelligence"]
 dependencies = ["scrapling[fetchers,rag]>=0.5.3", "httpx>=0.27.0,<1"]
 classifiers = [
     "Development Status :: 4 - Beta",
