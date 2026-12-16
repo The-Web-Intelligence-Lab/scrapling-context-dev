@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.3] - 2026-12-16
+### Changed
+- Verify that Scrapling still reads Markdown when Context.dev reports its source. The adapter continues to request HTML and optional Markdown through HTTPX.
+- Clarify how to mix native and hosted sessions, with a recorded comparison and updated package metadata.
+
 ## [0.1.2] - 2026-12-10
 ### Added
 - `scrapling-context` commands `version`, `doctor`, `capabilities`, `test`, `scrape`, and `auth status|set-key|remove-key`.
