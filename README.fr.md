@@ -20,7 +20,7 @@
 
 Les utilisateurs de Scrapling ont besoin d'un DOM rendu lorsque le contenu utile est créé en JavaScript, mais Playwright local n'est pas toujours pratique à déployer. `scrapling-context-dev` route les sessions choisies vers [Context.dev](https://www.context.dev/), une API hébergée d'extraction Web, tandis que Scrapling conserve la réponse, les sélecteurs, le Markdown et le pipeline de spiders.
 
-Il s'agit d'un package indépendant de Web Intelligence Lab, et non d'un projet officiel de Scrapling ou Context.dev. La version du dépôt est `0.1.2` et le package n'est pas encore publié sur PyPI.
+Il s'agit d'un package indépendant de Web Intelligence Lab, et non d'un projet officiel de Scrapling ou Context.dev. La version du dépôt est `0.1.3` et le package n'est pas encore publié sur PyPI.
 
 <p align="center">
   <a href="README.md">English README</a> ·

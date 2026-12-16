@@ -29,6 +29,23 @@ def _ok(url: str, html: str) -> dict[str, object]:
     }
 
 
+@pytest.mark.parametrize("source", ["markdown-direct", "html-conversion"])
+@pytest.mark.asyncio
+async def test_anonymous_markdown_with_source(source: str) -> None:
+    url = "https://quotes.example/empty"
+    body = _ok(url, EMPTY_PAGE)
+    body["markdown"] = {"requested": True, "success": True, "data": "# Empty", "source": source}
+    with respx.mock:
+        route = respx.post(SCRAPE_URL, json={"url": url, "formats": {"html": True, "markdown": True}})
+        route.respond(200, json=body)
+        async with httpx.AsyncClient() as client:
+            scraper = AsyncContextScraper(auth_mode="anonymous", http_client=client)
+            result = await scraper.scrape(url, include_markdown=True)
+    assert "authorization" not in route.calls[0].request.headers
+    assert result.html == EMPTY_PAGE
+    assert result.markdown == "# Empty"
+
+
 @pytest.mark.asyncio
 async def test_zero_matches_reach_fetch_and_quota_raises() -> None:
     session = AsyncContextSession(auth_mode="anonymous")

@@ -23,6 +23,12 @@ flowchart LR
 
 `SessionManager` calls `fetch(url, **request_kwargs)` on any session that is not a built-in `FetcherSession`. `AsyncContextSession` implements `__aenter__`, `__aexit__`, `_is_alive`, and `fetch`.
 
+The session calls REST directly with HTTPX so anonymous requests can omit authentication.
+It requests HTML and optionally Markdown. It reads the text from `markdown.data` and
+discards [`markdown.source`](https://docs.context.dev/scrape/markdown), so a spider
+comparing runs cannot tell whether the site supplied Markdown or Context.dev converted HTML.
+The session does not request network responses or change tracking.
+
 ## Honest HTTP
 
 - Only `GET` of an `http` or `https` URL with no embedded user or password.
